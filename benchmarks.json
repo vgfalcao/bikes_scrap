@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-12",
   "confidence": "medium",
   "speed": {
     "alu_105": {
@@ -12,36 +12,37 @@
     },
     "carbono_105": {
       "p25": 9006,
-      "median": 11921,
+      "median": 14350,
       "p75": 15233,
       "novo_loja": 31000,
       "novo_ml": 26350,
       "median_base": 9000,
-      "n": 11,
-      "calibrado_em": "2026-12-08",
-      "origem": "grupo:carbono"
+      "n": 14,
+      "calibrado_em": "2026-12-12",
+      "origem": "direto",
+      "disperso": false
     },
     "carbono_ultegra": {
       "p25": 13093,
-      "median": 13500,
+      "median": 15000,
       "p75": 22051,
       "novo_loja": 46000,
       "novo_ml": 39100,
       "median_base": 13000,
       "n": 15,
-      "calibrado_em": "2026-12-08",
+      "calibrado_em": "2026-12-12",
       "origem": "direto",
       "disperso": false
     },
     "carbono_di2": {
-      "p25": 18544,
-      "median": 25167,
-      "p75": 33114,
+      "p25": 18666,
+      "median": 25333,
+      "p75": 33332,
       "novo_loja": 68000,
       "novo_ml": 57800,
       "median_base": 19000,
       "n": 4,
-      "calibrado_em": "2026-12-08",
+      "calibrado_em": "2026-12-12",
       "origem": "grupo:carbono"
     },
     "alu_ultegra": {
@@ -69,14 +70,14 @@
       "median_base": 5200
     },
     "carbono_generico": {
-      "p25": 9006,
-      "median": 11921,
-      "p75": 15233,
+      "p25": 9066,
+      "median": 12000,
+      "p75": 15334,
       "novo_loja": 31000,
       "novo_ml": 26350,
       "median_base": 9000,
       "n": 6,
-      "calibrado_em": "2026-12-08",
+      "calibrado_em": "2026-12-12",
       "origem": "grupo:carbono"
     }
   },
@@ -106,7 +107,10 @@
       "p75": 13325,
       "novo_loja": 31000,
       "novo_ml": 26350,
-      "median_base": 10000
+      "median_base": 10000,
+      "n": 2,
+      "calibrado_em": "2026-12-12",
+      "origem": "grupo:carbono"
     },
     "carbono_xt_fox": {
       "p25": 9000,
@@ -115,8 +119,8 @@
       "novo_loja": 42000,
       "novo_ml": 35700,
       "median_base": 12000,
-      "n": 4,
-      "calibrado_em": "2026-12-08",
+      "n": 7,
+      "calibrado_em": "2026-12-12",
       "origem": "grupo:carbono"
     },
     "carbono_xtr_eagle": {
@@ -146,8 +150,8 @@
       "novo_loja": 31000,
       "novo_ml": 26350,
       "median_base": 10000,
-      "n": 13,
-      "calibrado_em": "2026-12-08",
+      "n": 15,
+      "calibrado_em": "2026-12-12",
       "origem": "direto",
       "disperso": false
     },
@@ -167,7 +171,7 @@
       "novo_ml": 18700,
       "median_base": 10000,
       "n": 3,
-      "calibrado_em": "2026-12-08",
+      "calibrado_em": "2026-12-12",
       "origem": "grupo:carbono"
     }
   },
