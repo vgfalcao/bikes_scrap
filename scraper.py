@@ -8,7 +8,7 @@ Notifica apenas se score >= 65 E vp >= 60.
 """
 
 import os, json, time, hashlib, smtplib, logging, re
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from pathlib import Path
@@ -1825,6 +1825,93 @@ def send_email(listings: list, benchmarks: dict, total_analyzed: int, condiciona
 
 
 # ──────────────────────────────────────────────────────────────
+# PAYLOAD PARA O PAINEL (artefato)
+# ──────────────────────────────────────────────────────────────
+
+PAYLOAD_FILE   = "oportunidades.json"
+PAYLOAD_DIAS   = 30      # janela do arquivo rolante
+PAYLOAD_CAMPOS = ("id", "title", "url", "source", "price", "price_int",
+                  "score", "vp", "category", "brand", "material", "grupo",
+                  "grupo_source", "year", "size", "city", "bench_key",
+                  "bench_median", "db_match", "db_model_name",
+                  "grupo_nao_confirmado")
+
+
+def _slim(e: dict) -> dict:
+    """Reduz o anúncio enriquecido aos campos que o painel usa."""
+    return {k: e.get(k) for k in PAYLOAD_CAMPOS if e.get(k) not in (None, "")}
+
+
+def dump_payload(oportunidades: list, condicionais: list, benchmarks: dict,
+                 stats: dict) -> None:
+    """
+    Grava oportunidades.json: a run atual mais um arquivo rolante de
+    PAYLOAD_DIAS dias. O e-mail so mostra a run corrente; o painel mostra
+    o que ainda pode estar a venda, por isso o arquivo.
+    """
+    agora = datetime.now(timezone.utc)
+    hoje  = agora.date().isoformat()
+
+    try:
+        antigo = json.loads(Path(PAYLOAD_FILE).read_text())
+    except Exception:
+        antigo = {}
+
+    # Arquivo rolante indexado por id: a entrada mais recente vence.
+    arquivo = {}
+    for item in antigo.get("arquivo", []):
+        arquivo[item.get("id")] = item
+
+    def _registrar(e: dict, tipo: str, extra: dict | None = None):
+        rec = _slim(e)
+        rec["tipo"]      = tipo
+        rec["visto_em"]  = hoje
+        anterior = arquivo.get(rec["id"])
+        rec["primeira_vez"] = (anterior or {}).get("primeira_vez", hoje)
+        if extra:
+            rec.update(extra)
+        arquivo[rec["id"]] = rec
+
+    for e in oportunidades:
+        _registrar(e, "oportunidade")
+    for (e, cond) in condicionais:
+        _registrar(e, "condicional", {
+            "cond_desconto": 10 if cond.get("passa_10") else 20,
+            "cond_sc": cond.get("sc_10") if cond.get("passa_10") else cond.get("sc_20"),
+            "cond_vp": cond.get("vp_10") if cond.get("passa_10") else cond.get("vp_20"),
+        })
+
+    corte = (agora - timedelta(days=PAYLOAD_DIAS)).date().isoformat()
+    arquivo_lista = sorted(
+        (r for r in arquivo.values() if r.get("visto_em", "") >= corte),
+        key=lambda r: (r.get("visto_em", ""), r.get("score", 0)),
+        reverse=True,
+    )
+
+    payload = {
+        "gerado_em":    agora.isoformat(timespec="seconds"),
+        "run":          hoje,
+        "stats":        stats,
+        "thresholds":   {"score_min": CONFIG["score_min"], "vp_min": CONFIG["vp_min"]},
+        "oportunidades": [_slim(e) for e in
+                          sorted(oportunidades, key=lambda x: x.get("score", 0), reverse=True)],
+        "condicionais": [dict(_slim(e), **{
+                            "cond_desconto": 10 if c.get("passa_10") else 20,
+                            "cond_sc": c.get("sc_10") if c.get("passa_10") else c.get("sc_20"),
+                            "cond_vp": c.get("vp_10") if c.get("passa_10") else c.get("vp_20"),
+                         })
+                         for (e, c) in sorted(condicionais,
+                                              key=lambda t: t[0].get("score", 0), reverse=True)],
+        "arquivo":      arquivo_lista,
+        "benchmarks":   benchmarks,
+    }
+
+    Path(PAYLOAD_FILE).write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    log.info(f"{PAYLOAD_FILE} gravado: {len(payload['oportunidades'])} oport, "
+             f"{len(payload['condicionais'])} cond, {len(arquivo_lista)} no arquivo de {PAYLOAD_DIAS}d")
+
+
+# ──────────────────────────────────────────────────────────────
 # MAIN
 # ──────────────────────────────────────────────────────────────
 
@@ -1952,6 +2039,22 @@ def main():
             log.info(f"  CONDICIONAL | −10%: score={sc10} vp={vp10} {'✓' if cond['passa_10'] else '✗'} | −20%: score={sc20} vp={vp20} {'✓' if cond['passa_20'] else '✗'} | {e['title'][:50]}")
 
     log.info(f"  CONDICIONAIS:      {len(condicionais)}")
+
+    # ── Payload do painel ───────────────────────────────────────
+    # Sempre gravado, inclusive em run sem achado: o painel precisa saber
+    # que rodou e nao achou nada, senao fica indistinguivel de run quebrada.
+    try:
+        dump_payload(oportunidades, condicionais, benchmarks, {
+            "coletados":        len(raw),
+            "novos":            len(novos),
+            "deduplicados":     len(deduped),
+            "eliminados_filtro": len(filtrados),
+            "abaixo_threshold": len(abaixo_thresh),
+            "oportunidades":    len(oportunidades),
+            "condicionais":     len(condicionais),
+        })
+    except Exception as e:
+        log.error(f"Falha ao gravar {PAYLOAD_FILE}: {e}")
 
     if oportunidades or condicionais or force:
         send_email(oportunidades, benchmarks, len(deduped), condicionais)
