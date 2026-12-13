@@ -444,11 +444,14 @@ def detect_category(title: str, desc: str = "") -> str | None:
     t = norm(title + " " + desc)
     speed_kw = ["speed","estrada","road","gravel","drop","105","ultegra","dura-ace",
                 "caad","supersix","tarmac","emonda","tcr","synapse","roubaix","addict",
-                "rimbrake","rim brake","pedivela compacto"]
+                "rimbrake","rim brake","pedivela compacto",
+                # Agile e a linha de ESTRADA da Oggi (Agile Pro, Squadra, Team);
+                # as MTB deles sao Big Wheel, Hacker e Cattura. Estava em mtb_kw.
+                "agile"]
     mtb_kw   = ["mtb","mountain","trail","enduro","29er","aro 29","trilha",
                 "stumpjumper","fuel ex","spark","sense exper","hightower",
                 "lefty","scalpel","fsi","scale","spark rc","genius","neuron",
-                "impact","big wheel","agile","oggi 29","oggi mtb",
+                "impact","big wheel","oggi 29","oggi mtb",
                 "xtr","slx","deore m","xt m8","xt m9","gx eagle","nx eagle",
                 "x01","xx1","rockshox pike","rockshox lyrik","fox 34","fox 36",
                 "suspensao ar","canote retratil","dropper"]
