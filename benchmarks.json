@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "confidence": "medium",
   "speed": {
     "alu_105": {
@@ -12,13 +12,13 @@
     },
     "carbono_105": {
       "p25": 9006,
-      "median": 14350,
+      "median": 14499,
       "p75": 15233,
       "novo_loja": 31000,
       "novo_ml": 26350,
       "median_base": 9000,
-      "n": 14,
-      "calibrado_em": "2026-12-12",
+      "n": 15,
+      "calibrado_em": "2026-12-13",
       "origem": "direto",
       "disperso": false
     },
@@ -30,19 +30,19 @@
       "novo_ml": 39100,
       "median_base": 13000,
       "n": 15,
-      "calibrado_em": "2026-12-12",
+      "calibrado_em": "2026-12-13",
       "origem": "direto",
       "disperso": false
     },
     "carbono_di2": {
-      "p25": 18666,
-      "median": 25333,
-      "p75": 33332,
+      "p25": 19295,
+      "median": 26186,
+      "p75": 34454,
       "novo_loja": 68000,
       "novo_ml": 57800,
       "median_base": 19000,
       "n": 4,
-      "calibrado_em": "2026-12-12",
+      "calibrado_em": "2026-12-13",
       "origem": "grupo:carbono"
     },
     "alu_ultegra": {
@@ -70,14 +70,14 @@
       "median_base": 5200
     },
     "carbono_generico": {
-      "p25": 9066,
-      "median": 12000,
-      "p75": 15334,
+      "p25": 9371,
+      "median": 12404,
+      "p75": 15850,
       "novo_loja": 31000,
       "novo_ml": 26350,
       "median_base": 9000,
-      "n": 6,
-      "calibrado_em": "2026-12-12",
+      "n": 7,
+      "calibrado_em": "2026-12-13",
       "origem": "grupo:carbono"
     }
   },
@@ -109,7 +109,7 @@
       "novo_ml": 26350,
       "median_base": 10000,
       "n": 2,
-      "calibrado_em": "2026-12-12",
+      "calibrado_em": "2026-12-13",
       "origem": "grupo:carbono"
     },
     "carbono_xt_fox": {
@@ -120,7 +120,7 @@
       "novo_ml": 35700,
       "median_base": 12000,
       "n": 7,
-      "calibrado_em": "2026-12-12",
+      "calibrado_em": "2026-12-13",
       "origem": "grupo:carbono"
     },
     "carbono_xtr_eagle": {
@@ -151,7 +151,7 @@
       "novo_ml": 26350,
       "median_base": 10000,
       "n": 15,
-      "calibrado_em": "2026-12-12",
+      "calibrado_em": "2026-12-13",
       "origem": "direto",
       "disperso": false
     },
@@ -171,7 +171,7 @@
       "novo_ml": 18700,
       "median_base": 10000,
       "n": 3,
-      "calibrado_em": "2026-12-12",
+      "calibrado_em": "2026-12-13",
       "origem": "grupo:carbono"
     }
   },
