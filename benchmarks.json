@@ -1,39 +1,36 @@
 {
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-25",
   "confidence": "high",
   "speed": {
     "alu_105": {
       "p25": 6145,
-      "median": 8410,
+      "median": 5200,
       "p75": 10351,
       "novo_loja": 17000,
       "novo_ml": 14450,
-      "median_base": 5200,
-      "n": 2,
-      "calibrado_em": "2026-12-22",
-      "origem": "grupo:alu"
+      "median_base": 5200
     },
     "carbono_105": {
       "p25": 9006,
-      "median": 14499,
+      "median": 14350,
       "p75": 15233,
       "novo_loja": 31000,
       "novo_ml": 26350,
       "median_base": 9000,
-      "n": 19,
-      "calibrado_em": "2026-12-22",
+      "n": 20,
+      "calibrado_em": "2026-12-25",
       "origem": "direto",
       "disperso": false
     },
     "carbono_ultegra": {
       "p25": 13093,
-      "median": 15000,
+      "median": 14950,
       "p75": 22051,
       "novo_loja": 46000,
       "novo_ml": 39100,
       "median_base": 13000,
-      "n": 17,
-      "calibrado_em": "2026-12-22",
+      "n": 18,
+      "calibrado_em": "2026-12-25",
       "origem": "direto",
       "disperso": false
     },
@@ -45,40 +42,40 @@
       "novo_ml": 57800,
       "median_base": 19000,
       "n": 5,
-      "calibrado_em": "2026-12-22",
+      "calibrado_em": "2026-12-25",
       "origem": "grupo:carbono"
     },
     "alu_ultegra": {
-      "p25": 8895,
-      "median": 12129,
-      "p75": 15363,
+      "p25": 8800,
+      "median": 11999,
+      "p75": 15198,
       "novo_loja": 26000,
       "novo_ml": 22100,
       "median_base": 7500,
       "n": 4,
-      "calibrado_em": "2026-12-22",
+      "calibrado_em": "2026-12-25",
       "origem": "grupo:alu"
     },
     "alu_rival": {
-      "p25": 7277,
-      "median": 9703,
-      "p75": 12129,
+      "p25": 7199,
+      "median": 9599,
+      "p75": 11999,
       "novo_loja": 24000,
       "novo_ml": 20400,
       "median_base": 6000,
       "n": 0,
-      "calibrado_em": "2026-12-22",
+      "calibrado_em": "2026-12-25",
       "origem": "grupo:alu"
     },
     "alu_generico": {
-      "p25": 6145,
-      "median": 8410,
-      "p75": 10351,
+      "p25": 6079,
+      "median": 8319,
+      "p75": 10239,
       "novo_loja": 17000,
       "novo_ml": 14450,
       "median_base": 5200,
       "n": 8,
-      "calibrado_em": "2026-12-22",
+      "calibrado_em": "2026-12-25",
       "origem": "grupo:alu"
     },
     "carbono_generico": {
@@ -88,9 +85,10 @@
       "novo_loja": 31000,
       "novo_ml": 26350,
       "median_base": 9000,
-      "n": 9,
-      "calibrado_em": "2026-12-22",
-      "origem": "grupo:carbono"
+      "n": 12,
+      "calibrado_em": "2026-12-25",
+      "origem": "grupo:carbono",
+      "disperso": true
     }
   },
   "mtb": {
@@ -121,7 +119,7 @@
       "novo_ml": 26350,
       "median_base": 10000,
       "n": 2,
-      "calibrado_em": "2026-12-22",
+      "calibrado_em": "2026-12-25",
       "origem": "grupo:carbono"
     },
     "carbono_xt_fox": {
@@ -131,8 +129,8 @@
       "novo_loja": 42000,
       "novo_ml": 35700,
       "median_base": 12000,
-      "n": 8,
-      "calibrado_em": "2026-12-22",
+      "n": 9,
+      "calibrado_em": "2026-12-25",
       "origem": "grupo:carbono"
     },
     "carbono_xtr_eagle": {
@@ -162,8 +160,8 @@
       "novo_loja": 31000,
       "novo_ml": 26350,
       "median_base": 10000,
-      "n": 21,
-      "calibrado_em": "2026-12-22",
+      "n": 22,
+      "calibrado_em": "2026-12-25",
       "origem": "direto",
       "disperso": false
     },
@@ -183,7 +181,7 @@
       "novo_ml": 18700,
       "median_base": 10000,
       "n": 3,
-      "calibrado_em": "2026-12-22",
+      "calibrado_em": "2026-12-25",
       "origem": "grupo:carbono"
     }
   },
